@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Al Fared Jewelers</title>
+<style>
+:root{--gold:#D4AF37;--gold-d:#aa8416;--gold-g:linear-gradient(135deg,#BF953F,#FCF6BA,#B38728,#FBF5B7);--bg:#0b0b0b;--card:#141414;--text:#fff;--muted:#a0a0a0;--input:#1c1c1c;--border:#2a2a2a}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background-color:var(--bg);background-image:radial-gradient(rgba(212,175,55,0.03) 1px,transparent 0);background-size:30px 30px;color:var(--text);padding:25px;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow-x:hidden}
+#splash{position:fixed;top:0;left:0;width:100vw;height:100vh;background:#050505;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;transition:opacity .6s,visibility .6s}
+.l-container{position:relative;width:100px;height:100px;display:flex;justify-content:center;align-items:center}
+.g-ring{position:absolute;width:100%;height:100%;border:3px solid transparent;border-top-color:var(--gold);border-bottom-color:var(--gold-d);border-radius:50%;animation:spin 2s linear infinite}
+.l-text{font-size:32px;font-weight:900;background:var(--gold-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 15px rgba(212,175,55,0.3)}
+.b-title{margin-top:20px;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:#fff;animation:fade 1.5s ease-out forwards;opacity:0}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes fade{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border:1px solid rgba(212,175,55,0.25);box-shadow:0 20px 50px rgba(0,0,0,0.6);border-radius:20px;width:100%;max-width:460px;padding:30px}
+h2{text-align:center;color:var(--gold);margin-bottom:25px;font-size:26px;text-transform:uppercase;border-bottom:2px solid var(--gold);padding-bottom:12px;font-weight:700}
+.form-group{margin-bottom:18px}
+label{display:block;margin-bottom:8px;color:var(--muted);font-size:13px;font-weight:600}
+input,select{width:100%;padding:12px 14px;background:var(--input);border:1px solid var(--border);border-radius:10px;color:#fff;font-size:16px;outline:none}
+input:focus,select:focus{border-color:var(--gold);background:#1f1f1f;box-shadow:0 0 12px rgba(212,175,55,0.3)}
+.btn{width:100%;background:var(--gold-g);border:1px solid var(--gold-dark);padding:15px;border-radius:10px;color:#000;font-size:18px;font-weight:700;cursor:pointer;text-transform:uppercase;margin-top:15px}
+.btn-wa{width:100%;background:linear-gradient(135deg,#BF953F,#FCF6BA,#B38728,#FBF5B7);border:1px solid var(--gold-dark);padding:16px;border-radius:10px;color:#000;font-size:16px;font-weight:700;cursor:pointer;text-transform:uppercase;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px}
+.res-box{margin-top:30px;background:#0c0c0c;border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:25px}
+.item{display:flex;justify-content:space-between;margin-bottom:20px;font-size:15px;color:var(--muted);align-items:flex-start}
+.item.total{margin-top:12px;padding-top:16px;border-top:1px dashed rgba(212,175,55,0.3);color:var(--gold);font-size:25px;font-weight:700;align-items:center}
+.w-container {display:flex;flex-direction:column;gap:10px;width:100%}
+.w-row{display:flex;justify-content:space-between;align-items:flex-start}
+.breakdown{font-size:14px;color:#00ffcc;font-weight:bold;text-align:right;line-height:1.6;max-width:240px;word-wrap:break-word}
+.info{color:#fff;font-weight:600;text-align:right}
+.modal{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.9);z-index:10000;justify-content:center;align-items:center;padding:15px}
+.modal-content{background:#141414;border:2px solid #D4AF37;border-radius:15px;padding:10px;max-width:430px;width:100%;text-align:center;position:relative}
+.close-btn{position:absolute;top:10px;right:15px;color:#fff;font-size:30px;cursor:pointer;font-weight:700}
+.modal-img{width:100%;height:auto;border-radius:10px;border:1px solid #2a2a2a;margin-top:25px}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="l-container"><div class="g-ring"></div><div class="l-text">AF</div></div>
+  <div class="b-title">Al Fared Jewelers</div>
+</div>
+<div class="card">
+  <h2>Al Fared Jewelers</h2>
+  <div class="form-group">
+    <label>Mode Type</label>
+    <select id="txMode" onchange="handleMode()">
+      <option value="selling">Selling Mode</option>
+      <option value="return">Return Mode</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Customer Name</label>
+    <input type="text" id="custName" placeholder="Enter customer name" oninput="fixNameCase(this)">
+  </div>
+  <div class="form-group">
+    <label>Rate per Tola (Rs.)</label>
+    <input type="number" id="goldRate" value="0" onfocus="if(this.value=='0')this.value='';" onblur="if(this.value=='')this.value='0';">
+  </div>
+  <div class="form-group">
+    <label>Input Mode</label>
+    <select id="inputMode" onchange="toggleFields()">
+      <option value="tolaMode">Tola Only</option>
+      <option value="gramMode">Grams Only</option>
+    </select>
+  </div>
+  <div id="tolaInputs">
+    <div class="form-group">
+      <label>Weight in Tola</label>
+      <input type="number" id="inputTola" step="any" value="0" onfocus="if(this.value=='0')this.value='';" onblur="if(this.value=='')this.value='0';">
+    </div>
+  </div>
+  <div id="gramInputs" style="display:none">
+    <div class="form-group">
+      <label>Weight in Grams</label>
+      <input type="number" id="inputGrams" step="any" value="0" onfocus="if(this.value=='0')this.value='';" onblur="if(this.value=='')this.value='0';">
+    </div>
+  </div>
+  <div class="form-group" id="deductGroup" style="display:none">
+    <label>Deduction (Per Tola)</label>
+    <select id="katotiRate"><option value="0">No Deduction (0)</option></select>
+  </div>
+  <div class="form-group" id="laborGroup">
+    <label>Labor Charges (Per Tola - Rs.)</label>
+    <input type="number" id="laborRate" step="any" value="2000" onfocus="if(this.value=='0')this.value='';" onblur="if(this.value=='')this.value='2000';">
+  </div>
+  <button class="btn" onclick="calculate()">Calculate Price</button>
+  <div class="res-box">
+    <div class="item" id="resNameRow" style="display:none"><span>Customer Name:</span><span id="resName" class="info">--</span></div>
+    <div class="item"><span>Gross Tola:</span><span id="resGross" style="color:#fff;font-weight:600">0.000 Tola</span></div>
+    <div class="item" id="resDeductRow" style="display:none"><span>Deduction:</span><span id="resKatoti" style="color:#fff;font-weight:600">0.000 Tola</span></div>
+    <div class="item" id="resLaborRow"><span>Total Labor Charges:</span><span id="resLabor" style="color:#fff;font-weight:600">Rs. 0</span></div>
+    <div class="item" style="display:block;border-top:1px solid var(--border);padding-top:16px;margin-bottom:4px">
+      <div class="w-container">
+        <div class="w-row"><span>Net Weight:</span><span id="resNetWeight" style="font-weight:700;color:#fff">0.000 Tola</span></div>
+        <div class="w-row" style="margin-top:4px"><span style="font-size:13px;color:var(--muted)">Net Weight Breakdown:</span><span id="resBreakdown" class="breakdown">0 Masha 0.0 Rt<br>0.00 Msh | 0.0 An | 0.0 Rt</span></div>
+      </div>
+    </div>
+    <div class="item" style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:4px"><span>Rate:</span><span id="resRate" class="info">Rs. 0</span></div>
+    <div class="item" style="margin-bottom:4px"><span>Date & Time:</span><span id="resDate" class="info">--/--/----</span></div>
+    <div class="item total"><span>Total Price:</span><span id="resPrice">Rs. 0</span></div>
+  </div>
+  <button class="btn-wa" onclick="openLuxuryInvoiceModal()">✨ VIEW & SHARE INVOICE</button>
+</div>
+<div id="invoiceModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <img id="renderedInvoiceImg" class="modal-img" src="" alt="Al Fared Slip">
+    <p style="color:#a0a0a0; font-size:13px; margin-top:12px; font-style:italic;">Hold down on the image card above to Copy or Share directly without downloading!</p>
+  </div>
+</div>
+<canvas id="invoiceCanvas" style="display:none;" width="520" height="690"></canvas>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const s = document.getElementById('splash');
+    if (s) { s.style.opacity = '0'; setTimeout(() => { s.style.visibility = 'hidden'; }, 600); }
+  }, 2500);
+  handleMode();
+});
+
+window.onload = function() {
+  const s = document.getElementById('katotiRate');
+  if (s) {
+    for (let r = 0.5; r <= 48; r += 0.5) {
+      let o = document.createElement('option'); o.value = r;
+      if (r < 8) { o.text = r + " Ratti"; } 
+      else { let m = Math.floor(r / 8), rem = r % 8; o.text = (rem === 0) ? m + " Masha" : m + " Masha " + rem + " Ratti"; }
+      s.add(o);
+    }
+  }
+};
+
+function fixNameCase(input) {
+  let val = input.value;
+  let words = val.split(/([\s.]+)/);
+  for (let i = 0; i < words.length; i++) {
+    if (words[i].length > 0 && !words[i].match(/^[\s.]+$/)) {
+      words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+    }
+  }
+  input.value = words.join('');
+}
+
+function handleMode() {
+  const m = document.getElementById('txMode').value;
+  const g = document.getElementById('deductGroup'), r = document.getElementById('resDeductRow');
+  const lG = document.getElementById('laborGroup'), lR = document.getElementById('resLaborRow');
+  if (m === 'selling') {
+    if (g) g.style.display = 'none'; if (r) r.style.display = 'none';
+    if (lG) lG.style.display = 'block'; if (lR) lR.style.display = 'flex';
+  } else {
+    if (g) g.style.display = 'block'; if (r) r.style.display = 'flex';
+    if (lG) lG.style.display = 'none'; if (lR) lR.style.display = 'none';
+  }
+}
+
+function toggleFields() {
+  const m = document.getElementById('inputMode').value, t = document.getElementById('tolaInputs'), g = document.getElementById('gramInputs');
+  if (t) t.style.display = (m === 'tolaMode') ? 'block' : 'none';
+  if (g) g.style.display = (m === 'gramMode') ? 'block' : 'none';
+}
+
+let lastCalculatedData = null;
+
+function calculate() {
+  const rIn = document.getElementById('goldRate'), rate = parseFloat(rIn.value) || 0; if (rIn) rIn.value = rate;
+  const im = document.getElementById('inputMode').value, tm = document.getElementById('txMode').value;
+  const nameInput = document.getElementById('custName').value.trim();
+  handleMode();
+  if (nameInput) { document.getElementById('resNameRow').style.display = 'flex'; document.getElementById('resName').innerText = nameInput; }
+  else { document.getElementById('resNameRow').style.display = 'none'; }
+  const kR = (tm === 'selling') ? 0 : parseFloat(document.getElementById('katotiRate').value) || 0;
+  const lR = (tm === 'selling') ? parseFloat(document.getElementById('laborRate').value) || 0 : 0;
+  let tTl = 0;
+  if (im === 'tolaMode') { tTl = parseFloat(document.getElementById('inputTola').value) || 0; }
+  else { tTl = (parseFloat(document.getElementById('inputGrams').value) || 0) / 11.664; }
+  let tRt = kR * tTl, kDed = tRt / 96, nT = tTl - kDed; if (nT < 0) nT = 0;
+  let tL = tTl * lR, fP = (nT * rate) + tL, tM = nT * 12, tA = nT * 16, totalRt = nT * 96;
+  document.getElementById('resGross').innerText = tTl.toFixed(3) + " Tola";
+  document.getElementById('resKatoti').innerText = (kDed * 12).toFixed(2) + " Masha (" + kDed.toFixed(3) + " Tola)";
+  document.getElementById('resLabor').innerText = "Rs. " + tL.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+  let netWeightDisplay = (im === 'gramMode') ? (nT * 11.664).toFixed(2) + " Grams" : nT.toFixed(3) + " Tola";
+  document.getElementById('resNetWeight').innerText = netWeightDisplay;
+  let rPt = Math.round(nT * 96 * 100) / 100, vT = Math.floor(rPt / 96), yR = rPt % 96, iM = Math.floor(yR / 8), outR = (yR % 8).toFixed(1);
+  if (outR.endsWith('.0')) outR = parseInt(outR);
+  let cT = "";
+  if (vT > 0) { cT += vT + " Tola"; if (iM > 0 || outR > 0) cT += ", " + iM + " Masha"; if (outR > 0) cT += ", " + outR + " Ratti"; }
+  else { cT += iM + " Masha"; if (outR > 0) cT += ", " + outR + " Ratti"; }
+  
+  let mText = tM.toFixed(2) + " Msh"; let aText = tA.toFixed(1) + " An"; let rText = totalRt.toFixed(1) + " Rt";
+  let fullTotalsText = mText + " | " + aText + " | " + rText;
+  
+  document.getElementById('resBreakdown').innerHTML = cT + "<br>" + fullTotalsText;
+  document.getElementById('resPrice').innerText = "Rs. " + fP.toLocaleString('en-IN', { maximumFractionDigits: 0 }) + " /-";
+  document.getElementById('resRate').innerText = "Rs. " + rate.toLocaleString('en-IN') + " /-";
+  const d = new Date(); const dtStr = d.toLocaleDateString('en-PK', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  document.getElementById('resDate').innerText = dtStr;
+
+  lastCalculatedData = { name: nameInput ? nameInput : 'Walk-in Client', date: dtStr, type: tm, gross: tTl.toFixed(3) + ' Tola', deduction: (kDed * 12).toFixed(2) + ' Masha', labor: 'Rs. ' + tL.toLocaleString('en-IN', { maximumFractionDigits: 0 }), net: netWeightDisplay, line1: cT ? cT : '0 Tola, 0 Masha', line2: fullTotalsText, rate: 'Rs. ' + rate.toLocaleString('en-IN'), total: 'Rs. ' + fP.toLocaleString('en-IN', { maximumFractionDigits: 0 }) };
+}
+
+function drawCanvasInvoice() {
+  const canvas = document.getElementById('invoiceCanvas');
+  const ctx = canvas.getContext('2d');
+  const d = lastCalculatedData;
+  if (!d) return;
+
+  ctx.fillStyle = '#141414'; ctx.fillRect(0,0,520,690);
+  ctx.fillStyle = '#0b0b0b'; ctx.fillRect(0,0,520,130);
+  ctx.font = 'bold 22px sans-serif'; ctx.fillStyle = '#D4AF37'; ctx.textAlign = 'center'; ctx.fillText('AF', 260, 48);
+  ctx.font = 'bold 24px sans-serif'; ctx.fillStyle = '#ffffff'; ctx.fillText('AL FARED JEWELERS', 260, 90);
+  ctx.strokeStyle = 'rgba(212,175,55,0.2)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(35,130); ctx.lineTo(485,130); ctx.stroke();
+
+  let y = 195;
+  function paintLuxuryRow(label, value, isGold=false) {
+    ctx.textAlign = 'left'; ctx.font = '16px sans-serif'; ctx.fillStyle = '#a0a0a0'; ctx.fillText(label, 40, y);
+    ctx.textAlign = 'right'; ctx.font = 'bold 16px sans-serif'; ctx.fillStyle = isGold ? '#D4AF37' : '#ffffff'; ctx.fillText(value, 480, y);
+    y += 52;
+  }
+  paintLuxuryRow('Customer', d.name); 
+  paintLuxuryRow('Date & Time', d.date); 
+  paintLuxuryRow('Gross Weight', d.gross);
+  if(d.type === 'return') { paintLuxuryRow('Deduction', d.deduction, true); }
+  if(d.type === 'selling') { paintLuxuryRow('Labor', d.labor); }
+  paintLuxuryRow('Net Weight', d.net);
+
+  // Spaced Breakdown 2-Lines Renderer Method Engine
+  ctx.textAlign = 'left'; ctx.font = '16px sans-serif'; ctx.fillStyle = '#a0a0a0'; ctx.fillText('Breakdown', 40, y);
+  ctx.textAlign = 'right'; ctx.font = 'bold 15px sans-serif'; ctx.fillStyle = '#00ffcc'; ctx.fillText(d.line1, 480, y);
+  y += 24;
+  ctx.fillText(d.line2, 480, y);
+  y += 45;
+
+  paintLuxuryRow('Gold Rate', d.rate);
+
+  y += 15;
+  let grd = ctx.createLinearGradient(40, y, 480, y+70); grd.addColorStop(0, '#BF953F'); grd.addColorStop(0.25, '#FCF6BA'); grd.addColorStop(0.5, '#B38728'); grd.addColorStop(1, '#FBF5B7');
+  ctx.fillStyle = grd;
+  let rx=40, ry=y, rw=440, rh=70, radius=12;
+  ctx.beginPath(); ctx.moveTo(rx + radius, ry); ctx.lineTo(rx + rw - radius, ry); ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + radius); ctx.lineTo(rx + rw, ry + rh - radius); ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - radius, ry + rh); ctx.lineTo(rx + radius, ry + rh); ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - radius); ctx.lineTo(rx, ry + radius); ctx.quadraticCurveTo(rx, ry, rx + radius, ry); ctx.closePath(); ctx.fill();
+  ctx.textAlign = 'center'; ctx.font = 'bold 26px sans-serif'; ctx.fillStyle = '#000000'; ctx.fillText(d.total + ' /-', 260, y+45);
+}
+
+function openLuxuryInvoiceModal() {
+  calculate(); drawCanvasInvoice();
+  const canvas = document.getElementById('invoiceCanvas');
+  const modalImg = document.getElementById('renderedInvoiceImg');
+  modalImg.src = canvas.toDataURL('image/png');
+  document.getElementById('invoiceModal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('invoiceModal').style.display = 'none';
+}
+</script>
+</body>
+</html>
